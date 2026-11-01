@@ -30,20 +30,60 @@ item_selected = 6
 Key_name = "chase_hut_key"
 
 [node name="Shells" parent="PickUps" index="2" instance=ExtResource("3_higxm")]
-position = Vector2(634, -1019)
+position = Vector2(2494, 40)
 item_selected = 1
 
 [node name="Shells2" parent="PickUps" index="3" instance=ExtResource("3_higxm")]
-position = Vector2(634, -1019)
+position = Vector2(2494, 40)
 item_selected = 1
 
 [node name="Shells3" parent="PickUps" index="4" instance=ExtResource("3_higxm")]
-position = Vector2(634, -1019)
+position = Vector2(2494, 40)
 item_selected = 1
 
 [node name="Shells4" parent="PickUps" index="5" instance=ExtResource("3_higxm")]
-position = Vector2(634, -1019)
+position = Vector2(2494, 40)
 item_selected = 1
+
+[node name="Shells5" parent="PickUps" index="6" instance=ExtResource("3_higxm")]
+position = Vector2(2493, 39)
+item_selected = 1
+
+[node name="Shells6" parent="PickUps" index="7" instance=ExtResource("3_higxm")]
+position = Vector2(2493, 39)
+item_selected = 1
+
+[node name="Shells7" parent="PickUps" index="8" instance=ExtResource("3_higxm")]
+position = Vector2(2493, 39)
+item_selected = 1
+
+[node name="Shells8" parent="PickUps" index="9" instance=ExtResource("3_higxm")]
+position = Vector2(2493, 39)
+item_selected = 1
+
+[node name="RifleAmmo" parent="PickUps" index="10" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo2" parent="PickUps" index="11" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo3" parent="PickUps" index="12" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo4" parent="PickUps" index="13" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo5" parent="PickUps" index="14" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo6" parent="PickUps" index="15" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo7" parent="PickUps" index="16" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
+
+[node name="RifleAmmo8" parent="PickUps" index="17" instance=ExtResource("3_higxm")]
+position = Vector2(2751, 39)
 
 [node name="TriggerEvent" parent="Triggers" index="0" node_paths=PackedStringArray("enemy_instance") instance=ExtResource("3_l8bnu")]
 position = Vector2(2999, 170)

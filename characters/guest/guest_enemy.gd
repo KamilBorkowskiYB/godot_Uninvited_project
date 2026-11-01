@@ -555,9 +555,14 @@ func weak_point_shot(attack_info: Attack):
 
 
 func activate_new_weak_point():
+	if dead:
+		return
 	weak_points = []
 	find_weak_points(self, weak_points)
 	weak_points.shuffle()
+	
+	if weak_points.is_empty() or not is_instance_valid(weak_points[0]) or weak_points[0].is_queued_for_deletion():
+		return
 	
 	if weak_points[0]:
 		weak_points[0].monitoring = true

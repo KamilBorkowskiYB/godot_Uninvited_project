@@ -27,7 +27,7 @@ var standing_on :String = "grass"
 ##########        PICK UPS        ##########
 var pistol_unlock = 1
 var rifle_unlock = 1 #remember to update pickUp.gd with every new pick up
-var shotgun_unlock = 0 #ammo has special case for pickups
+var shotgun_unlock = 1 #ammo has special case for pickups
 var keys = []
 
 ##########        PLAYER NODES        ##########
@@ -63,9 +63,9 @@ var WEAPONS = {
 		"frame": 13,
 		"weapon_number": 2,
 		"max_recoil": 50.0,
-		"min_recoil": 5.0,
+		"min_recoil": 1.0,
 		"min_recoil_walking": 20.0,
-		"focus_speed": 15.0,
+		"focus_speed": 17.0,
 		"damage": 10.0,
 		"mag_size": 8,
 		"current_magazine": 8,
@@ -87,9 +87,9 @@ var WEAPONS = {
 		"frame": 39,
 		"weapon_number": 0,
 		"max_recoil": 30.0,
-		"min_recoil": 1.0,
+		"min_recoil": 0.0,
 		"min_recoil_walking": 10.0,
-		"focus_speed": 20.0,
+		"focus_speed": 25.0,
 		"damage": 30.0,
 		"mag_size": 1,
 		"current_magazine": 1,
@@ -123,7 +123,7 @@ var WEAPONS = {
 		"anims": {
 			"aim": "aim_shotgun",
 			"aimed": "aimed_shotgun",
-			"reload": "reload_shotgun_calm",
+			"reload": "reload_shotgun",
 			"idle": "idle_shotgun",
 			"aftershot": "aftershot_shotgun"
 		},
@@ -146,7 +146,7 @@ var WEAPONS = {
 		"anims": {
 			"aim": "aim_shotgun",
 			"aimed": "aimed_shotgun",
-			"reload": "reload_shotgun_calm",
+			"reload": "reload_shotgun",
 			"idle": "idle_unarmed",
 			"aftershot": "aftershot_shotgun"
 		},
@@ -227,6 +227,7 @@ func _process(delta):
 	else:
 		legs.rotation = 0.0
 		animation_playerLegs.stop()
+		animation_playerLegs.pause()
 		min_recoil = floor_min_recoil
 	
 	##########        INPUTS         ##########
@@ -298,9 +299,20 @@ func _process(delta):
 		if current_weapon_id == "rifle":
 			if cursor_current == cursor_aim and can_shoot:
 				animation_player.play(animation_reload)
-				#animation_player.queue(animation_aimed)
 			else:# rifle can reload without aiming
 				animation_player.play("reload_rifle_calm")
+		elif current_weapon_id == "shotgun":
+			if cursor_current == cursor_aim:#unaim func without playing animation backward
+				animation_playerLegs.speed_scale = 1
+				aim_move_speed_debuff = 1
+				aim_assistR.hide()
+				aim_assistL.hide()
+				Input.set_custom_mouse_cursor(cursor_normal,Input.CURSOR_ARROW,Vector2(24,24))
+				cursor_current = cursor_normal
+			if can_shoot:
+				animation_player.play(animation_reload)
+			else:
+				animation_player.play("reload_shotgun_calm")
 		else:
 			unaim()
 			animation_player.queue(animation_reload)
@@ -353,7 +365,8 @@ func shoot(ray_casts,ammo_type):
 	if can_shoot == true:
 		animation_player.play(animation_aftershot)
 		#the following should be in the animation
-		top.get_node("MuzzleFlash").show()
+		var muzzle_flash = top.get_node("MuzzleFlash")
+		muzzle_flash.show()
 		top.get_node("FlashLight").show()
 		top.get_node("MuzzleFlash/Timer").start()
 		play_sound(shoot_sound, 1000.0, 3)
@@ -369,14 +382,13 @@ func shoot(ray_casts,ammo_type):
 		for ray_cast in ray_casts:
 			var direction = ray_cast.global_position - get_global_mouse_position() # where player looks, not where raycast shoots
 			direction = direction.normalized()
-			var offset = direction * current_weapon["raycast_offset"]
 			var shoot_dir = (ray_cast.to_global(ray_cast.target_position) - ray_cast.to_global(Vector2.ZERO)).normalized()
 			
 			var shot_trail = bullet_trail.instantiate()
 			
 			# Setting bullet trail points
 			var level = get_parent().get_child(0)
-			shot_trail.add_point(level.to_local(ray_cast.global_position + offset))
+			shot_trail.add_point(level.to_local(muzzle_flash.global_position))
 			var end_point
 			if ray_cast.is_colliding():
 				end_point = ray_cast.get_collision_point()
@@ -398,7 +410,7 @@ func shoot(ray_casts,ammo_type):
 			
 			# Pass shot info to dummy player in the other dimension
 			shots_data.append({
-				"start": ray_cast.global_position + offset,
+				"start": muzzle_flash.global_position,
 				"end": end_point,
 				"damage": damage,
 				"length": 2000.0
@@ -458,11 +470,20 @@ func reload(curr_mag,mag_size,amo):
 func shotgun_load_shell():
 	if current_weapon["current_magazine"] < current_weapon["mag_size"] and current_weapon["current_ammo"] > 0:
 		animation_player.queue("reload_shotgun_next")
-	elif Input.is_action_pressed("Aim"):
-		aim()
+	elif Input.is_action_pressed("Aim"): #aim() fun with different animation
+		animation_player.play("reload_shotgun_end_to_aim")
+		animation_playerLegs.speed_scale = 0.7
+		aim_move_speed_debuff = 0.5
+		aim_assistR.show()
+		aim_assistL.show()
+		Input.set_custom_mouse_cursor(cursor_aim,Input.CURSOR_ARROW,Vector2(24,24))
+		cursor_current = cursor_aim
 	else:
 		animation_player.play("reload_shotgun_end")
 
+func shotgun_check_reaim():
+	if Input.is_action_pressed("Aim"):
+		aim()
 
 func change_weapon(id):
 	if cursor_current != cursor_aim and !animation_player.is_playing():

@@ -107,8 +107,8 @@ scale = Vector2(1.83333, 0.416667)
 
 [node name="SecretArea16" parent="Secrets" instance=ExtResource("3_bkshk")]
 visible = false
-position = Vector2(-288, -2398)
-scale = Vector2(2.8, 1.32917)
+position = Vector2(-288, -2411)
+scale = Vector2(2.8, 1.30209)
 
 [node name="SecretArea17" parent="Secrets/SecretArea16" instance=ExtResource("3_bkshk")]
 position = Vector2(395.714, 646.269)
