@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://6ojjf0pvpusl"]
+
+[ext_resource type="Script" path="res://characters/sniper/sniper.gd" id="1_ianwp"]
+
+[node name="Sniper" type="Node2D"]
+script = ExtResource("1_ianwp")
+
+[node name="viewRaycast" type="RayCast2D" parent="."]
+
+[node name="scopeRaycast" type="RayCast2D" parent="."]
+collision_mask = 3
+
+[node name="RedScope" type="Line2D" parent="scopeRaycast"]
+z_index = 5
