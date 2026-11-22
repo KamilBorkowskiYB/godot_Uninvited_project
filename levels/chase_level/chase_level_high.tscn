@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d2oxm52c484o7"]
+[gd_scene load_steps=10 format=3 uid="uid://d2oxm52c484o7"]
 
 [ext_resource type="PackedScene" uid="uid://ns4xmysl2wm" path="res://levels/preset_level/preset_level_high.tscn" id="1_04ewg"]
 [ext_resource type="PackedScene" uid="uid://3yjqme404mws" path="res://levels/chase_level/chase_level_mid.tscn" id="2_l0sjk"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://p0e2kf65ae5c" path="res://Interactions/TriggerEvent.tscn" id="3_l8bnu"]
 [ext_resource type="PackedScene" uid="uid://bf4qoj3d4egrk" path="res://characters/guest/guest_enemy.tscn" id="4_2fhpn"]
 [ext_resource type="PackedScene" uid="uid://siv6odu6yllb" path="res://Interactions/Spawner/spawner.tscn" id="6_aoejv"]
+[ext_resource type="PackedScene" uid="uid://6ojjf0pvpusl" path="res://characters/sniper/sniper.tscn" id="7_fragb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdnwi"]
 size = Vector2(266, 424)
@@ -85,6 +86,60 @@ position = Vector2(2751, 39)
 [node name="RifleAmmo8" parent="PickUps" index="17" instance=ExtResource("3_higxm")]
 position = Vector2(2751, 39)
 
+[node name="guest_enemy" parent="Enemies" index="0" instance=ExtResource("4_2fhpn")]
+position = Vector2(5041, -1948)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint2")])
+weak_point_scales = Array[float]([0.745178, 1.12212, 0.91891, 1.17664])
+
+[node name="guest_enemy2" parent="Enemies" index="1" instance=ExtResource("4_2fhpn")]
+position = Vector2(5853, -1961)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint4"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint")])
+weak_point_scales = Array[float]([1.20907, 1.09706, 0.987932, 1.20458])
+
+[node name="guest_enemy3" parent="Enemies" index="2" instance=ExtResource("4_2fhpn")]
+position = Vector2(6588, -1961)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint2")])
+weak_point_scales = Array[float]([0.795595, 0.968178, 0.863095, 1.29021, 1.22788])
+
+[node name="guest_enemy7" parent="Enemies" index="3" instance=ExtResource("4_2fhpn")]
+position = Vector2(6759, -1957)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint4"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/Head/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/Head/WeakPoint2")])
+weak_point_scales = Array[float]([1.09086, 1.00176, 0.845698, 1.24777, 0.729417])
+
+[node name="guest_enemy4" parent="Enemies" index="4" instance=ExtResource("4_2fhpn")]
+position = Vector2(7462, -1954)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint")])
+weak_point_scales = Array[float]([0.923018, 0.986747, 1.02669, 1.08202])
+
+[node name="guest_enemy8" parent="Enemies" index="5" instance=ExtResource("4_2fhpn")]
+position = Vector2(7675, -1955)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint5"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint")])
+weak_point_scales = Array[float]([1.02713, 0.837829, 1.01186])
+
+[node name="guest_enemy5" parent="Enemies" index="6" instance=ExtResource("4_2fhpn")]
+position = Vector2(8373, -1947)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint")])
+weak_point_scales = Array[float]([1.23116, 1.00963, 1.29721, 0.784064, 1.25464])
+
+[node name="guest_enemy9" parent="Enemies" index="7" instance=ExtResource("4_2fhpn")]
+position = Vector2(8637, -1947)
+rotation = 3.11676
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint5")])
+weak_point_scales = Array[float]([0.733809, 0.910303, 0.764515, 0.913896])
+
+[node name="guest_enemy6" parent="Enemies" index="8" instance=ExtResource("4_2fhpn")]
+position = Vector2(6338, 1252)
+rotation = 0.604439
+selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/WeakPoint4"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint2")])
+weak_point_scales = Array[float]([1.13693, 0.728774, 0.867936, 0.945971, 0.852298])
+
 [node name="TriggerEvent" parent="Triggers" index="0" node_paths=PackedStringArray("enemy_instance") instance=ExtResource("3_l8bnu")]
 position = Vector2(2999, 170)
 action = 2
@@ -137,3 +192,6 @@ trigger_node = NodePath("../Spawner3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/TriggerEvent4" index="0"]
 shape = SubResource("RectangleShape2D_hvtpq")
+
+[node name="Sniper" parent="." index="7" instance=ExtResource("7_fragb")]
+position = Vector2(3740, -5764)

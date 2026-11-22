@@ -1,7 +1,7 @@
 extends Area2D
 
 signal got_shot
-var damage_multiplier = 30 #just add bonus seems better
+var damage_multiplier = 15 #just add bonus seems better
 
 func _ready():
 	$CPUParticles2D.finished.connect(queue_free, CONNECT_ONE_SHOT)

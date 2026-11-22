@@ -29,6 +29,7 @@ rotation = -3.12884
 [node name="guest_enemy" parent="Enemies" instance=ExtResource("3_4lamd")]
 position = Vector2(962, 981)
 rotation = -2.15863
+base_move_speed = null
 investigation_time = 2.0
 selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/WeakPoint4"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/Head/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint")])
 weak_point_scales = Array[float]([0.971775, 0.832841, 0.925952, 0.880728, 1.17834])
@@ -36,23 +37,27 @@ weak_point_scales = Array[float]([0.971775, 0.832841, 0.925952, 0.880728, 1.1783
 [node name="guest_enemy2" parent="Enemies" instance=ExtResource("3_4lamd")]
 position = Vector2(873, 413)
 rotation = 0.554071
+base_move_speed = null
 selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint5"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint4"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint")])
 weak_point_scales = Array[float]([0.854805, 1.23406, 1.25032, 1.17345, 1.13814])
 
 [node name="guest_enemy3" parent="Enemies" instance=ExtResource("3_4lamd")]
 position = Vector2(716, -2561)
 rotation = 2.40725
+base_move_speed = null
 selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint")])
 weak_point_scales = Array[float]([1.21151, 1.08414, 1.29762, 1.00198])
 
 [node name="guest_enemy4" parent="Enemies" instance=ExtResource("3_4lamd")]
 position = Vector2(-4176, -478)
 rotation = 0.0277243
+base_move_speed = null
 weak_point_scales = Array[float]([0.878535, 0.978851, 0.892653, 0.909186])
 
 [node name="guest_enemy5" parent="Enemies" instance=ExtResource("3_4lamd")]
 position = Vector2(-1139, 628)
 rotation = 2.36518
+base_move_speed = null
 selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint2"), NodePath("CanvasGroup/Graphics/Torso/WeakPoint")])
 weak_point_scales = Array[float]([0.98639, 0.797469, 1.09286, 0.987148])
 
@@ -180,6 +185,7 @@ shape = SubResource("RectangleShape2D_l63cd")
 [node name="GuestEnemy" parent="Triggers/TriggerEvent" instance=ExtResource("3_4lamd")]
 position = Vector2(-17, -759)
 rotation = 3.03972
+base_move_speed = null
 selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/WeakPoint5"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3"), NodePath("CanvasGroup/Graphics/Torso/Head/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint")])
 weak_point_scales = Array[float]([1.05364, 0.959575, 0.911049, 0.877939])
 
@@ -195,6 +201,7 @@ shape = SubResource("RectangleShape2D_l63cd")
 [node name="GuestEnemy" parent="Triggers/TriggerEvent2" instance=ExtResource("3_4lamd")]
 position = Vector2(461, -127)
 rotation = -2.36953
+base_move_speed = null
 selected_weak_points = Array[NodePath]([NodePath("CanvasGroup/Graphics/Torso/Head/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/LeftArm/LeftHighArm/LeftLowerArm/WeakPoint"), NodePath("CanvasGroup/Graphics/Torso/RightArm/RightHighArm/RightLowerArm/WeakPoint3")])
 weak_point_scales = Array[float]([1.26835, 1.03462, 1.01435])
 

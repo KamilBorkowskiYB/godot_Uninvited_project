@@ -12,7 +12,8 @@ extends CharacterBody2D
 		hide_all = false
 		if value:
 			hide_all_weak_points()
-@export var move_speed = 100
+@export var base_move_speed = 70
+var move_speed
 @onready var graphics = $CanvasGroup/Graphics
 @onready var animation_player_top = $AnimationPlayerTop
 @onready var animation_player_legs = $AnimationPlayerLegs
@@ -53,7 +54,8 @@ var sound_done := false
 var recovery_time := 0.0
 var recovery_stop_time := 0.0
 var recovery_total_time := 1.5
-
+var damage_stunned := false
+var damage_stun_timer: Timer
 
 func _ready():
 	if Engine.is_editor_hint():
@@ -84,6 +86,7 @@ func _ready():
 	
 	animation_player_top.play("idle")
 	animation_player_legs.play("walk")
+	move_speed = base_move_speed
 	
 	$Sounds/DeathSound.finished.connect(on_sound_done)
 	
@@ -93,6 +96,11 @@ func _ready():
 	walk_timer.timeout.connect(return_to_origin)
 	
 	attack_area.body_attacked.connect(deal_damage)
+	
+	damage_stun_timer = Timer.new()
+	damage_stun_timer.one_shot = true
+	add_child(damage_stun_timer)
+	damage_stun_timer.timeout.connect(damage_stun_timeout)
 
 
 func _physics_process(_delta):
@@ -100,6 +108,10 @@ func _physics_process(_delta):
 		return
 	if dead:
 		animation_player_top.stop()
+		animation_player_legs.speed_scale = 0.0
+		return
+	if damage_stunned:
+		velocity = Vector2.ZERO
 		animation_player_legs.speed_scale = 0.0
 		return
 	if standing_on == "water":
@@ -128,7 +140,7 @@ func _physics_process(_delta):
 		if distance_to_player <= 120.0:
 			move_speed = 0
 		else:
-			move_speed = 100
+			move_speed = base_move_speed
 		if navigation_agent.target_position.distance_to(player.global_position) > 16.0:
 			navigation_agent.target_position = player.global_position
 		var next_point = navigation_agent.get_next_path_position()
@@ -141,10 +153,11 @@ func _physics_process(_delta):
 		move_direction = global_position.direction_to(next_point)
 		
 	if current_state == State.CHASE or current_state == State.LUNGE or current_state == State.WALK or current_state == State.ATTACK:
+		velocity = move_speed * move_direction * move_speed_debuff
 		if current_state == State.WALK and global_position.distance_to(walk_to_pos) < 30:
 			set_idle()
+			velocity = Vector2.ZERO
 		
-		velocity = move_speed * move_direction * move_speed_debuff
 		if move_speed != 0: move_and_slide()
 		for i in get_slide_collision_count():
 			var c = get_slide_collision(i)
@@ -193,6 +206,7 @@ func _physics_process(_delta):
 func take_damage(attack_info: Attack):
 	if dead:
 		return
+	
 	spawn_blood(attack_info.attack_direction, attack_info.attack_impact_position)
 	#$Sounds/DamageTaken3.play()
 	if randi_range(0, 1) == 0:
@@ -249,8 +263,11 @@ func player_spoted():
 	if current_state == State.LUNGE or current_state == State.ATTACK or current_state == State.CHASE or current_state == State.RECOVER:
 		return
 	current_state = State.CHASE
-	if animation_player_top.current_animation != "chase":
-		animation_player_top.play("chase")
+	#if animation_player_top.current_animation != "chase":
+		#animation_player_top.play("chase")
+	#maybe normal enemies shouldn't run
+	if animation_player_top.current_animation != "idle":
+		animation_player_top.play("idle")
 	animation_player_top.speed_scale = 1.3
 	anim_move_speed_debuff = 2.2
 
@@ -550,6 +567,8 @@ func find_weak_points(node: Node, result: Array[Node]):
 
 func weak_point_shot(attack_info: Attack):
 	print("weakpoint shot")
+	damage_stunned = true
+	damage_stun_timer.start(1.0)
 	take_damage(attack_info)
 	activate_new_weak_point()
 
@@ -579,3 +598,7 @@ func activate_new_weak_point():
 			1.0
 		).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT)
 		weak_points[0].show()
+
+
+func damage_stun_timeout():
+	damage_stunned = false

@@ -1782,6 +1782,7 @@ collision_layer = 4
 collision_mask = 15
 motion_mode = 1
 script = ExtResource("1_l1ot1")
+base_move_speed = 75
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = 1.5708

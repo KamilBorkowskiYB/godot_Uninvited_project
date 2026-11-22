@@ -43,7 +43,7 @@ var keys = []
 @onready var animation_playerLegs = $AnimationPlayerLEGS
 @onready var animation_run_rotation = $AnimationPlayerRUNROT
 @onready var bullet_trail = load("res://characters/player/misc/shot_trail.tscn")
-@export var move_speed = 200
+@export var move_speed = 150
 var aim_move_speed_debuff = 1.0
 var floor_move_speed_debuff = 1.0
 var run_move_speed_buff = 1.0
@@ -236,11 +236,11 @@ func _process(delta):
 			return
 		if cursor_current == cursor_aim or velocity.length() <= 0:
 			run_move_speed_buff = 1.0
-			animation_playerLegs.speed_scale = 1.0
+			animation_playerLegs.speed_scale = 0.85
 			animation_run_rotation.stop()
 		elif velocity.length() > 0:
-			run_move_speed_buff = 1.7
-			animation_playerLegs.speed_scale = 1.5
+			run_move_speed_buff = 2.0
+			animation_playerLegs.speed_scale = 1.4
 			animation_run_rotation.play("run_rotate")
 	
 	if Input.is_action_just_released("run"):
@@ -303,7 +303,7 @@ func _process(delta):
 				animation_player.play("reload_rifle_calm")
 		elif current_weapon_id == "shotgun":
 			if cursor_current == cursor_aim:#unaim func without playing animation backward
-				animation_playerLegs.speed_scale = 1
+				animation_playerLegs.speed_scale = 0.85
 				aim_move_speed_debuff = 1
 				aim_assistR.hide()
 				aim_assistL.hide()
@@ -423,9 +423,8 @@ func aim():
 	if current_weapon_id == "default" or grabbing:
 		return
 	animation_player.play(animation_aim)
-	#animation_player.queue(animation_aimed)
 	animation_playerLegs.speed_scale = 0.7
-	aim_move_speed_debuff = 0.5
+	aim_move_speed_debuff = 0.35
 	aim_assistR.show()
 	aim_assistL.show()
 	Input.set_custom_mouse_cursor(cursor_aim,Input.CURSOR_ARROW,Vector2(24,24))
@@ -436,7 +435,7 @@ func unaim():
 		return
 	if cursor_current == cursor_aim:
 		animation_player.play_backwards(animation_aim)
-		animation_playerLegs.speed_scale = 1
+		animation_playerLegs.speed_scale = 0.85
 		aim_move_speed_debuff = 1
 		aim_assistR.hide()
 		aim_assistL.hide()
@@ -473,7 +472,7 @@ func shotgun_load_shell():
 	elif Input.is_action_pressed("Aim"): #aim() fun with different animation
 		animation_player.play("reload_shotgun_end_to_aim")
 		animation_playerLegs.speed_scale = 0.7
-		aim_move_speed_debuff = 0.5
+		aim_move_speed_debuff = 0.35
 		aim_assistR.show()
 		aim_assistL.show()
 		Input.set_custom_mouse_cursor(cursor_aim,Input.CURSOR_ARROW,Vector2(24,24))
@@ -523,7 +522,7 @@ func realese_object():
 
 func stop_run():
 	run_move_speed_buff = 1.0
-	animation_playerLegs.speed_scale = 1.0
+	animation_playerLegs.speed_scale = 0.85
 	animation_run_rotation.stop()
 	if animation_player.current_animation == "run_unarmed":#No such anim for a moment
 		animation_player.stop()

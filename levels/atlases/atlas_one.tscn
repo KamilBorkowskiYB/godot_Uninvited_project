@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=3 uid="uid://c33j86e6f8mi7"]
+[gd_scene load_steps=80 format=3 uid="uid://c33j86e6f8mi7"]
 
 [ext_resource type="Texture2D" uid="uid://bjr3ejsaqdpfr" path="res://levels/atlases/atlas1.png" id="1_acdnv"]
 [ext_resource type="Shader" path="res://levels/atlases/atlas_seamless_tiles.gdshader" id="1_woa2i"]
@@ -605,6 +605,9 @@ polygon = PackedVector2Array(24, -24, 24, 24, -24, 24, -24, -12, -20, -4, -12, -
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_oe4m8"]
 polygon = PackedVector2Array(24, 24, -24, 24, -24, -24, 12, -24, 4, -20, 8, -12, 16, -8, 24, -12)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bmfii"]
+polygon = PackedVector2Array(-21.6, -21.6, 21.6, -21.6, 21.6, 21.6, -21.6, 21.6)
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_nmd81"]
 polygon = PackedVector2Array(-24, 4, -24, -4, -16, 0, -4, -12, -4, -24, 4, -24, 4, -16, 4, -4, 0, 4, -8, 0, -12, 8)
 
@@ -716,11 +719,11 @@ polygon = PackedVector2Array(-4, -16, -8, -8, -4, 0, 0, 8, 8, 4, 16, 8, 24, 8, 2
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_62t2a"]
 polygon = PackedVector2Array(-24, 24, -24, -24, 24, -24, 24, 12, 20, 4, 12, 8, 8, 16, 12, 24)
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_h3i3w"]
-polygon = PackedVector2Array(16.8, -14.4, 24, -14.4, 24, 24, -14.4, 24, -14.4, 16.8, -12, 7.2, -8, 0, 0, -8, 7.2, -12)
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_us0tc"]
+polygon = PackedVector2Array(16.8, -21.6, 24, -21.6, 24, 24, -21.6, 24, -21.6, 16.8, -19.2, 7.2, -14.4, -2.4, -4.8, -14.4, 7.2, -19.2)
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_q64g8"]
-polygon = PackedVector2Array(-14.4, -16.8, -14.4, -24, 24, -24, 24, 14.4, 16.8, 14.4, 7.2, 12, 0, 8, -8, 0, -12, -7.2)
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ks5dh"]
+polygon = PackedVector2Array(-19.2, -16.8, -21.6, -24, 24, -24, 24, 4.8, 16.8, 4.8, 9.6, 4.8, 2.4, 2.4, -7.2, -2.4, -14.4, -9.6)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_03lpm"]
 polygon = PackedVector2Array(16, -4, 8, -8, 0, -4, -8, 0, -4, 8, -8, 16, -8, 24, 24, 24, 24, -8)
@@ -733,11 +736,11 @@ polygon = PackedVector2Array(-16, 4, -8, 8, 0, 4, 8, 0, 4, -8, 8, -16, 8, -24, -
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6hfjh"]
 polygon = PackedVector2Array(-24, -24, 24, -24, 24, 24, -12, 24, -4, 20, -8, 12, -16, 8, -24, 12)
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mdoum"]
-polygon = PackedVector2Array(14.4, 16.8, 14.4, 24, -24, 24, -24, -14.4, -16.8, -14.4, -7.2, -12, 0, -8, 8, 0, 12, 7.2)
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4kk16"]
+polygon = PackedVector2Array(4.8, 16.8, 4.8, 24, -24, 24, -24, -21.6, -14.4, -16.8, -7.2, -12, -2.4, -7.2, 2.4, 0, 4.8, 7.2)
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jnxcd"]
-polygon = PackedVector2Array(-16.8, 14.4, -24, 14.4, -24, -24, 14.4, -24, 14.4, -16.8, 12, -7.2, 8, 0, 0, 8, -7.2, 12)
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_kvqpm"]
+polygon = PackedVector2Array(-16.8, 2.4, -24, 4.8, -24, -24, 4.8, -24, 2.4, -16.8, -2.4, -9.6, -7.2, -2.4)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_btkae"]
 polygon = PackedVector2Array(4, 16, 8, 8, 4, 0, 0, -8, -8, -4, -16, -8, -24, -8, -24, 24, 8, 24)
@@ -1275,10 +1278,10 @@ texture_region_size = Vector2i(48, 48)
 8:4/0 = 0
 8:4/0/terrain_set = 0
 8:4/0/terrain = 0
-8:4/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_h3i3w")
+8:4/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_us0tc")
 8:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 8:4/0/physics_layer_0/angular_velocity = 0.0
-8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, 24, -16, 24, 24, -16, 24, -16, 16, -12, 8, -8, 0, 0, -8, 8, -12)
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(16.8, -21.6, 24, -21.6, 24, 24, -21.6, 24, -21.6, 14.4, -19.2, 4.8, -14.4, -7.2, -7.2, -14.4, 4.8, -19.2)
 8:4/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 8:4/0/physics_layer_1/angular_velocity = 0.0
 8:4/0/terrains_peering_bit/right_side = 0
@@ -1287,10 +1290,10 @@ texture_region_size = Vector2i(48, 48)
 9:4/0 = 0
 9:4/0/terrain_set = 0
 9:4/0/terrain = 0
-9:4/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_mdoum")
+9:4/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_4kk16")
 9:4/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 9:4/0/physics_layer_0/angular_velocity = 0.0
-9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 16, 16, 24, -24, 24, -24, -16, -16, -16, -8, -12, 0, -8, 8, 0, 12, 8)
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.8, 16.8, 4.8, 24, -24, 24, -24, -21.6, -16.8, -19.2, -9.6, -14.4, -2.4, -7.2, 2.4, 0, 4.8, 7.2)
 9:4/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 9:4/0/physics_layer_1/angular_velocity = 0.0
 9:4/0/terrains_peering_bit/bottom_side = 0
@@ -1393,10 +1396,10 @@ texture_region_size = Vector2i(48, 48)
 8:5/0 = 0
 8:5/0/terrain_set = 0
 8:5/0/terrain = 0
-8:5/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_q64g8")
+8:5/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_ks5dh")
 8:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 8:5/0/physics_layer_0/angular_velocity = 0.0
-8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, -16, -24, 24, -24, 24, 16, 16, 16, 8, 12, 0, 8, -8, 0, -12, -8)
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-19.2, -14.4, -21.6, -24, 24, -24, 24, 4.8, 14.4, 4.8, 7.2, 4.8, 0, 2.4, -9.6, -2.4, -14.4, -7.2)
 8:5/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 8:5/0/physics_layer_1/angular_velocity = 0.0
 8:5/0/terrains_peering_bit/right_side = 0
@@ -1405,10 +1408,10 @@ texture_region_size = Vector2i(48, 48)
 9:5/0 = 0
 9:5/0/terrain_set = 0
 9:5/0/terrain = 0
-9:5/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_jnxcd")
+9:5/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_kvqpm")
 9:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 9:5/0/physics_layer_0/angular_velocity = 0.0
-9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 16, -24, 16, -24, -24, 16, -24, 16, -16, 12, -8, 8, 0, 0, 8, -8, 12)
+9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16.8, 2.4, -24, 4.8, -24, -24, 4.8, -24, 2.4, -16.8, -2.4, -9.6, -7.2, -4.8, -12, 0)
 9:5/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 9:5/0/physics_layer_1/angular_velocity = 0.0
 9:5/0/terrains_peering_bit/left_side = 0
@@ -2058,8 +2061,12 @@ texture_region_size = Vector2i(48, 48)
 10:4/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 10:4/0/physics_layer_1/angular_velocity = 0.0
 10:5/0 = 0
+10:5/0/terrain_set = 0
+10:5/0/terrain = 0
+10:5/0/occlusion_layer_0/polygon = SubResource("OccluderPolygon2D_bmfii")
 10:5/0/physics_layer_0/linear_velocity = Vector2(0, 0)
 10:5/0/physics_layer_0/angular_velocity = 0.0
+10:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(24, 24, -24, 24, -24, -24, 24, -24)
 10:5/0/physics_layer_1/linear_velocity = Vector2(0, 0)
 10:5/0/physics_layer_1/angular_velocity = 0.0
 10:6/0 = 0
