@@ -6,6 +6,13 @@
 script = ExtResource("1_ianwp")
 
 [node name="viewRaycast" type="RayCast2D" parent="."]
+collision_mask = 3
+
+[node name="SubviewRaycast" type="RayCast2D" parent="viewRaycast"]
+collision_mask = 3
+
+[node name="SubviewRaycast2" type="RayCast2D" parent="viewRaycast"]
+collision_mask = 3
 
 [node name="scopeRaycast" type="RayCast2D" parent="."]
 collision_mask = 3
